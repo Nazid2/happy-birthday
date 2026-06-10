@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Quiz Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="startScreen" class="screen active glass">
+      <p class="tag">A tiny birthday game</p>
+      <h1>How Well Do You Know Me?</h1>
+      <p class="subtitle">5 questions. Correct answers unlock memories. Wrong answers get funny reactions 😂</p>
+      <button id="startBtn" class="main-btn">Start the game 🎂</button>
+    </section>
+
+    <section id="quizScreen" class="screen glass">
+      <div class="topbar"><span id="questionCount">Question 1/5</span><span id="scoreText">Score: 0</span></div>
+      <div class="progress"><div id="progressFill"></div></div>
+      <h2 id="questionText"></h2>
+      <div id="answerButtons" class="answers"></div>
+    </section>
+
+    <section id="resultScreen" class="screen glass">
+      <div id="resultIcon" class="result-icon"></div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultMessage"></p>
+      <div id="memoryWrap" class="memory-wrap hidden">
+        <p class="unlock">🔓 Memory unlocked</p>
+        <img id="memoryImage" alt="Unlocked memory" />
+      </div>
+      <div id="funnyBox" class="funny-box hidden"><div id="wrongEmoji" class="gif-face">🐸</div><p id="wrongText">Wrong answer detected.</p></div>
+      <button id="nextBtn" class="main-btn">Next ➜</button>
+    </section>
+
+    <section id="slideshowScreen" class="screen glass slideshow-screen no-slideshow-text">
+      <img id="slideImage" class="slide-img" alt="Memory slideshow" />
+      <button id="skipSlideBtn" class="sound-btn">Skip slideshow</button>
+    </section>
+
+    <section id="candleScreen" class="screen glass candle-screen">
+      <p class="tag">One last task</p>
+      <h1>Blow the candle 🎂</h1>
+      <p class="subtitle">Allow microphone access, then blow toward your phone. When the candle goes out, the birthday page will open.</p>
+      <div class="cake" aria-label="birthday cake">
+        <div id="flame" class="flame"></div><div class="wick"></div><div class="candle"></div><div class="cake-top"></div><div class="cake-base"></div>
+      </div>
+      <div class="meter-wrap"><div id="blowMeter" class="blow-meter"></div></div>
+      <p id="micText" class="subtitle small">Tap start, then blow when ready.</p>
+      <button id="micBtn" class="main-btn">Start candle challenge 🎤</button>
+      <button id="fallbackBtn" class="sound-btn hidden">Mic not working? Tap to blow candle</button>
+    </section>
+
+    <section id="finalScreen" class="screen glass final">
+      <p class="tag">Game completed</p>
+      <h1 id="finalTitle"></h1>
+      <p id="finalMessage"></p>
+      <img src="assets/final-card.png" class="final-card" alt="Happy birthday card" />
+      <div class="letter"><h2>Happy Birthday ❤️</h2><p>Today is all about you. Thank you for every smile, every memory, and for being my favourite person. I hope this little game made you smile.</p></div>
+      <button id="playAgainBtn" class="main-btn">Play again</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+<audio id="birthdayAudio" src="assets/birthday-wish.mp3"></audio>
+</body>
+</html>
